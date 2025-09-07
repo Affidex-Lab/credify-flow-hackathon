@@ -125,7 +125,7 @@ export function ProductCard({ product, onAddToCart }: ProductCardProps) {
         </div>
 
         <Button 
-          className="w-full gradient-trust text-white hover:opacity-90 transition-opacity"
+          className="w-full bg-primary text-white hover:opacity-90 transition-opacity"
           onClick={handleAddToCart}
           disabled={isLoading || product.inventory === 0}
         >

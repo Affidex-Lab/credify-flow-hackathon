@@ -166,7 +166,7 @@ export function SellerDashboard({ onNavigateHome }: SellerDashboardProps) {
       </nav>
 
       {/* Main Content */}
-      <main className="relative z-10 container mx-auto px-4 py-8">
+      <main className="relative container mx-auto px-4 py-8">
         <div className="mb-8">
           <h1 className="text-3xl font-bold mb-2 text-gradient-trust">Seller Dashboard</h1>
           <p className="text-muted-foreground">

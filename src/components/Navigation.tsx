@@ -1,11 +1,13 @@
 import { useState } from "react";
 import { NavLink } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Menu, X } from "lucide-react";
-import { WalletConnection } from "@/components/WalletConnection";
+import { Badge, CheckCircle, Copy, Menu, Shield, Wallet, X } from "lucide-react";
+import { useAppKit, useAppKitAccount } from "@reown/appkit/react";
 
 export function Navigation() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { isConnected, address, status } = useAppKitAccount();
+  const { open } = useAppKit();
 
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
@@ -57,7 +59,44 @@ export function Navigation() {
             >
               Vendor Login
             </NavLink>
-            <WalletConnection />
+            <div className="py-2">
+            <div className="flex flex-col gap-2">
+        { isConnected ? (
+          <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 glass px-3 py-1.5 rounded-lg">
+                <Shield className="h-4 w-4 text-green-500" />
+                <span className="text-sm font-mono">{address?.slice(0, 4) + "...." + address?.slice(-4)}</span>
+                <Button variant="ghost" size="icon" className="h-6 w-6" onClick={async () => await navigator.clipboard.writeText(address?.toString() || '')}>
+                  <Copy className="h-3 w-3" />
+                </Button>
+              </div>
+            <Badge  className="gradient-trust text-white">
+              <CheckCircle className="w-3 h-3 mr-1" />
+              Connected
+            </Badge>
+            <Button variant="ghost" size="sm" onClick={() => open()}>
+              Disconnect
+            </Button>
+          </div>
+        ) : (
+          <>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={(e) => {
+                e.preventDefault();
+                open();
+              }}
+              disabled={status === "connecting"}
+              className={status === "connecting" ? "animate-pulse" : ""}
+            >
+              <Wallet className="h-4 w-4 mr-2" />
+              {status === "connecting" ? "Connecting..." : "Connect Wallet"}
+            </Button>
+          </>
+        )}
+      </div>
+              </div>
           </div>
           
           {/* Mobile Navigation */}
@@ -107,7 +146,42 @@ export function Navigation() {
                 Vendor Login
               </NavLink>
               <div className="py-2">
-                <WalletConnection />
+                <div className="flex flex-col gap-2">
+        { isConnected ? (
+          <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 glass px-3 py-1.5 rounded-lg">
+                <Shield className="h-4 w-4 text-green-500" />
+                <span className="text-sm font-mono">{address?.slice(0, 4) + "...." + address?.slice(-4)}</span>
+                <Button variant="ghost" size="icon" className="h-6 w-6" onClick={async () => await navigator.clipboard.writeText(address?.toString() || '')}>
+                  <Copy className="h-3 w-3" />
+                </Button>
+              </div>
+            <Badge  className="gradient-trust text-white">
+              <CheckCircle className="w-3 h-3 mr-1" />
+              Connected
+            </Badge>
+            <Button variant="ghost" size="sm" onClick={() => open()}>
+              Disconnect
+            </Button>
+          </div>
+        ) : (
+          <>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={(e) => {
+                e.preventDefault();
+                open();
+              }}
+              disabled={status === "connecting"}
+              className={status === "connecting" ? "animate-pulse" : ""}
+            >
+              <Wallet className="h-4 w-4 mr-2" />
+              {status === "connecting" ? "Connecting..." : "Connect Wallet"}
+            </Button>
+          </>
+        )}
+      </div>
               </div>
             </div>
           </div>

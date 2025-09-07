@@ -43,6 +43,7 @@ import { useAvalanche } from "@/contexts/AvalancheContext";
 
 
 import { createEscrowOrder, releaseEscrow } from "@/lib/avalanche";
+import { useAppKit, useAppKitAccount } from "@reown/appkit/react";
 
 declare global {
   interface Window {
@@ -64,9 +65,12 @@ declare global {
 }
 
 export function CartSheet() {
+  const { isConnected } = useAppKitAccount();
+  const { open } = useAppKit();
+
   const { state, updateQuantity, removeItem, clearCart, toggleCart, closeCart } = useCart();
 
-  const { state: avalancheState, connect: connectAvalanche } = useAvalanche();
+  const { state: avalancheState } = useAvalanche();
   const [checkoutDialog, setCheckoutDialog] = useState(false);
   const [paymentMethod, setPaymentMethod] = useState<'card' | 'avax' | null>(null);
   const [isProcessing, setIsProcessing] = useState(false);
@@ -100,12 +104,9 @@ export function CartSheet() {
     setCheckoutDialog(true);
   };
 
-
-
   const handleAVAXCheckout = async () => {
-    if (!avalancheState.isConnected) {
+    if (isConnected) {
       try {
-        await connectAvalanche();
         setPaymentMethod('avax');
         setCheckoutDialog(true);
       } catch (error) {
@@ -232,7 +233,7 @@ export function CartSheet() {
 
 
   const processAVAXPayment = async () => {
-    if (!avalancheState.isConnected || !avalancheState.account) {
+    if (!isConnected) {
       throw new Error('Avalanche wallet not connected');
     }
     const totalAmount = state.totalAmount + (hasEscrowItems ? state.totalAmount * 0.02 : 0);
@@ -247,6 +248,12 @@ export function CartSheet() {
     }
     const vendorAddr = vendorWallets[0];
     const ref = `credify_${Date.now()}`;
+    console.log({
+      totalAmount,
+      vendorWallets,
+      vendorAddr,
+      ref
+    });
     await createEscrowOrder(vendorAddr, totalAmount, ref);
     setOrderRef(ref);
     return { success: true, txHash: ref } as any;
@@ -452,7 +459,7 @@ export function CartSheet() {
                   onClick={handleAVAXCheckout}
                 >
                   <Zap className="w-4 h-4 mr-2" />
-                  Pay with USDT (Avalanche) {!avalancheState.isConnected && '(Connect MetaMask)'}
+                  Pay with USDT (Avalanche) {!isConnected && '(Connect MetaMask)'}
                 </Button>
                 
                 <div className="flex items-center gap-2 text-xs text-muted-foreground">
@@ -619,8 +626,6 @@ export function CartSheet() {
                   />
                 </div>
               </div>
-
-
               
               {paymentMethod === 'avax' && (
                 <div className="flex items-center gap-2 text-sm text-orange-600 bg-orange-50 dark:bg-orange-950/20 p-3 rounded">

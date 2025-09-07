@@ -26,9 +26,8 @@ export function MarketplacePage({ onNavigateHome }: MarketplacePageProps) {
 
 
       {/* Main Content */}
-      <main className="relative z-10 container mx-auto px-4 py-8">
+      <main className="relative container mx-auto px-4 py-8">
         <div className="mb-8">
-          <h1 className="text-3xl font-bold mb-4 text-gradient-trust">CREDIFY Marketplace</h1>
           <p className="text-muted-foreground">
             Discover amazing products from verified sellers with blockchain-powered trust and security.
           </p>

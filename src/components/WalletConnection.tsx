@@ -3,7 +3,8 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Wallet, CheckCircle, AlertTriangle, Copy, ExternalLink, Shield } from "lucide-react";
-import { useConcordium } from "@/contexts/ConcordiumContext";
+import { useAppKit, useAppKitAccount } from "@reown/appkit/react";
+// import { useConcordium } from "@/contexts/ConcordiumContext";
 
 interface WalletConnectionProps {
   variant?: "button" | "outline" | "ghost";
@@ -11,54 +12,56 @@ interface WalletConnectionProps {
   showAddress?: boolean;
 }
 
-interface ErrorBoundaryState {
-  hasError: boolean;
-  error: Error | null;
-}
+// interface ErrorBoundaryState {
+//   hasError: boolean;
+//   error: Error | null;
+// }
 
-class WalletConnectionErrorBoundary extends Component<{ children: ReactNode }, ErrorBoundaryState> {
-  state: ErrorBoundaryState = { hasError: false, error: null };
+// class WalletConnectionErrorBoundary extends Component<{ children: ReactNode }, ErrorBoundaryState> {
+//   state: ErrorBoundaryState = { hasError: false, error: null };
 
-  static getDerivedStateFromError(error: Error) {
-    return { hasError: true, error };
-  }
+//   static getDerivedStateFromError(error: Error) {
+//     return { hasError: true, error };
+//   }
 
-  render() {
-    if (this.state.hasError) {
-      return (
-        <div className="p-4 text-center">
-          <Alert variant="destructive">
-            <AlertTriangle className="h-4 w-4" />
-            <AlertDescription>
-              Wallet connection error: {this.state.error?.message || "Unknown error"}
-              <button
-                onClick={() => window.location.reload()}
-                className="ml-2 text-primary underline"
-              >
-                Retry
-              </button>
-            </AlertDescription>
-          </Alert>
-        </div>
-      );
-    }
-    return this.props.children;
-  }
-}
+//   render() {
+//     if (this.state.hasError) {
+//       return (
+//         <div className="p-4 text-center">
+//           <Alert variant="destructive">
+//             <AlertTriangle className="h-4 w-4" />
+//             <AlertDescription>
+//               Wallet connection error: {this.state.error?.message || "Unknown error"}
+//               <button
+//                 onClick={() => window.location.reload()}
+//                 className="ml-2 text-primary underline"
+//               >
+//                 Retry
+//               </button>
+//             </AlertDescription>
+//           </Alert>
+//         </div>
+//       );
+//     }
+//     return this.props.children;
+//   }
+// }
 
 export function WalletConnection({
   variant = "outline",
   size = "sm",
   showAddress = false,
 }: WalletConnectionProps) {
-  const { state, connect, disconnect } = useConcordium();
+  // const { state, connect, disconnect } = useConcordium();
+  const { isConnected, address } = useAppKitAccount();
+  const { open } = useAppKit();
 
-  const copyAddress = async () => {
-    if (state.account) {
-      await navigator.clipboard.writeText(state.account);
-      console.log('Address copied:', state.account);
-    }
-  };
+  // const copyAddress = async () => {
+  //   if (state.account) {
+  //     await navigator.clipboard.writeText(state.account);
+  //     console.log('Address copied:', state.account);
+  //   }
+  // };
 
   const formatAddress = (address: string) => {
     if (address.length <= 16) return address;
@@ -66,7 +69,7 @@ export function WalletConnection({
   };
 
   return (
-    <WalletConnectionErrorBoundary>
+    // <WalletConnectionErrorBoundary>
       <div className="flex flex-col gap-2">
         {state.isConnected && state.account ? (
           <div className="flex items-center gap-2">
@@ -89,22 +92,6 @@ export function WalletConnection({
           </div>
         ) : (
           <>
-            {/* {state.error && (
-              <Alert className="max-w-md">
-                <AlertTriangle className="h-4 w-4" />
-                <AlertDescription className="text-sm">
-                  {state.error}
-                  <a
-                    href="https://chromewebstore.google.com/detail/concordium-wallet/mnnkpffndmickbiakofclnpoiajlegmg"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 ml-2 text-primary hover:underline"
-                  >
-                    Install Wallet <ExternalLink className="h-3 w-3" />
-                  </a>
-                </AlertDescription>
-              </Alert>
-            )} */}
             <Button
               variant={variant as any}
               size={size}
@@ -121,7 +108,7 @@ export function WalletConnection({
           </>
         )}
       </div>
-    </WalletConnectionErrorBoundary>
+    // </WalletConnectionErrorBoundary>
   );
 }
 

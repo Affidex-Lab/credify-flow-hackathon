@@ -28,7 +28,7 @@ export function HomePage() {
       </div>
 
       {/* Hero Section */}
-      <section className="relative z-10 container mx-auto px-4 py-16 md:py-24">
+      <section className="relative  container mx-auto px-4 py-16 md:py-24">
         <div className="max-w-4xl mx-auto text-center">
           <Badge variant="secondary" className="mb-6 bg-primary/10 text-primary border-primary/20">
             <Sparkles className="w-3 h-3 mr-1" />
@@ -87,7 +87,7 @@ export function HomePage() {
       </section>
 
       {/* Features Section */}
-      <section id="features" className="relative z-10 py-16 md:py-20">
+      <section id="features" className="relative  py-16 md:py-20">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
             <div className="text-center mb-12">
@@ -125,7 +125,7 @@ export function HomePage() {
       </section>
 
       {/* How It Works Section */}
-      <section id="how-it-works" className="relative z-10 py-16 md:py-20 bg-muted/30">
+      <section id="how-it-works" className="relative  py-16 md:py-20 bg-muted/30">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
             <div className="text-center mb-12">
@@ -163,7 +163,7 @@ export function HomePage() {
       </section>
 
       {/* Stats Section */}
-      <section className="relative z-10 py-16">
+      <section className="relative  py-16">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
@@ -189,7 +189,7 @@ export function HomePage() {
       </section>
 
       {/* CTA Section */}
-      <section className="relative z-10 py-16 md:py-20">
+      <section className="relative  py-16 md:py-20">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
             <Card className="p-8 md:p-12 text-center border-primary/20 bg-primary/5">

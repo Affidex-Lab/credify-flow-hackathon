@@ -58,7 +58,7 @@
   --popover-foreground: oklch(0.12 0.02 240);
   
   /* Primary: Vibrant Trust Blue */
-  --primary: oklch(0.65 0.25 220);
+  --primary:  #2563EB;
   --primary-foreground: oklch(0.98 0.01 220);
   
   /* Secondary: Identity Verification Purple */
