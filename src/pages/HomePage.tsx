@@ -62,8 +62,8 @@ export function HomePage() {
             </Button>
           </div>
           
-          {/* Prominent Become a Vendor Section */}
-          <div className="bg-gradient-to-r from-primary/10 via-primary/5 to-primary/10 rounded-2xl p-6 border border-primary/20 mb-8">
+          {/* Prominent Become a Vendor Section (hidden) */}
+          <div className="hidden bg-gradient-to-r from-primary/10 via-primary/5 to-primary/10 rounded-2xl p-6 border border-primary/20 mb-8">
             <div className="text-center">
               <div className="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-4">
                 <Briefcase className="w-8 h-8 text-primary" />
@@ -79,6 +79,28 @@ export function HomePage() {
               >
                 <Briefcase className="w-5 h-5 mr-2" />
                 Become a Vendor - $10
+                <ArrowRight className="w-5 h-5 ml-2" />
+              </Button>
+            </div>
+          </div>
+
+          {/* New: Vendor Waitlist CTA */}
+          <div className="bg-gradient-to-r from-primary/10 via-primary/5 to-primary/10 rounded-2xl p-6 border border-primary/20 mb-8">
+            <div className="text-center">
+              <div className="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-4">
+                <Briefcase className="w-8 h-8 text-primary" />
+              </div>
+              <h3 className="text-xl font-bold mb-2">Become a Pilot Vendor</h3>
+              <p className="text-muted-foreground mb-4 max-w-md mx-auto">
+                Join the waitlist for our Singapore and Dubai launch. Early adopters get zero commission on the first 10 orders.
+              </p>
+              <Button 
+                size="lg" 
+                className="bg-primary hover:bg-primary/90 text-white px-8 font-semibold"
+                onClick={() => navigate('/vendor-waitlist')}
+              >
+                <Briefcase className="w-5 h-5 mr-2" />
+                Join the Waitlist
                 <ArrowRight className="w-5 h-5 ml-2" />
               </Button>
             </div>

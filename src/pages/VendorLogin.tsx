@@ -8,6 +8,7 @@ import { Shield, Loader2, LogIn } from 'lucide-react';
 
 export default function VendorLogin() {
   const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
@@ -19,7 +20,7 @@ export default function VendorLogin() {
       const res = await fetch('/api/vendors/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email })
+        body: JSON.stringify({ email, password })
       });
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
@@ -28,7 +29,11 @@ export default function VendorLogin() {
       const data = await res.json();
       localStorage.setItem('vendor_session', data.session);
       localStorage.setItem('vendor_email', data.vendor?.email || email);
-      window.location.href = '/seller';
+      if (data.mustChangePassword) {
+        window.location.href = '/vendor-change-password';
+      } else {
+        window.location.href = '/seller';
+      }
     } catch (e: any) {
       setError(e.message || 'Login failed');
     } finally {
@@ -57,6 +62,10 @@ export default function VendorLogin() {
             <div className="space-y-2">
               <Label htmlFor="email">Email address</Label>
               <Input id="email" type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="you@business.com" required />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="password">Password</Label>
+              <Input id="password" type="password" value={password} onChange={e => setPassword(e.target.value)} placeholder="Your password" required />
             </div>
             <Button type="submit" className="w-full" disabled={loading}>
               {loading ? (<><Loader2 className="w-4 h-4 mr-2 animate-spin" />Signing in...</>) : (<><LogIn className="w-4 h-4 mr-2" />Sign In</>)}
