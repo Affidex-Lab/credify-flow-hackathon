@@ -7,6 +7,7 @@ import ordersRouter from "./routes/orders";
 import healthRouter from "./routes/health";
 import verifyRouter from "./routes/verify";
 import vendorsRouter from "./routes/vendors";
+import waitlistRouter from "./routes/waitlist";
 import Product from "./models/Product";
 
 dotenv.config();
@@ -20,6 +21,7 @@ app.use("/api/products", productsRouter);
 app.use("/api/orders", ordersRouter);
 app.use("/api/verify-payment", verifyRouter);
 app.use("/api/vendors", vendorsRouter);
+app.use("/api/waitlist", waitlistRouter);
 
 const PORT = Number(process.env.PORT || 4000);
 

@@ -12,6 +12,8 @@ export interface IVendor extends Document {
   status: "pending" | "active" | "suspended";
   registrationDate: Date;
   onboardedBy?: string;
+  passwordHash?: string;
+  mustChangePassword?: boolean;
 }
 
 const VendorSchema = new Schema<IVendor>(
@@ -26,7 +28,9 @@ const VendorSchema = new Schema<IVendor>(
     avalancheAddress: { type: String },
     status: { type: String, enum: ["pending", "active", "suspended"], default: "active" },
     registrationDate: { type: Date, default: Date.now },
-    onboardedBy: { type: String }
+    onboardedBy: { type: String },
+    passwordHash: { type: String },
+    mustChangePassword: { type: Boolean, default: false }
   },
   { timestamps: true }
 );
